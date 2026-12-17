@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 SPEED-X MAX v93.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 Speed-X MAX v93 APK
+# @new200013 — NEW200013 SPEED-X MAX v98.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 Speed-X MAX v98 APK
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: new200013-v93-${{ github.ref }}
+  group: new200013-v98-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -49,7 +49,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 Speed-X MAX v93 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 Speed-X MAX v98 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -59,7 +59,7 @@ jobs:
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-    - name: Collect & Verify Built APK (~175MB Target)
+    - name: Collect & Verify Built APK
       run: |
         mkdir -p out_apk
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
@@ -67,13 +67,13 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-SpeedX-MAX-v93.apk"
+        cp "$APK_PATH" "out_apk/New200013-SpeedX-MAX-v98.apk"
         ls -lh out_apk/
 
-    - name: Upload v93 MAX APK Artifact
+    - name: Upload v98 MAX APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-SpeedX-MAX-v93-APK
+        name: New200013-SpeedX-MAX-v98-APK
         path: out_apk/*.apk
         compression-level: 0
         retention-days: 30
