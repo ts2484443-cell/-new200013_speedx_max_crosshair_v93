@@ -1,4 +1,4 @@
-name: Build Speed-X v100 APK
+name: Build Speed-X v104 MAX APK
 on:
   push:
     branches: [ main ]
@@ -6,20 +6,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Extract ZIP if uploaded
+      - name: Extract uploaded zip
         run: |
           Z=$(ls -t *.zip 2>/dev/null | head -n1 || true)
-          [ -n "$Z" ] && unzip -o -q "$Z"
+          if [ -n "$Z" ] && [ -f "$Z" ]; then unzip -o -q "$Z"; fi
       - uses: actions/setup-java@v4
         with: { java-version: '17', distribution: 'temurin' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - run: |
-          cd New200013-SpeedX-MAX-v100
+      - name: Build Debug APK
+        run: |
+          D=$(find . -maxdepth 3 -name "settings.gradle" | head -n1 | xargs dirname)
+          cd "$D"
           gradle assembleDebug --no-daemon
+      - run: |
+          mkdir -p out_apk
+          APK=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1)
+          cp "$APK" out_apk/New200013-SpeedX-v104.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SpeedX-v100-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          name: SpeedX-v104-APK
+          path: out_apk/*.apk
