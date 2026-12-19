@@ -1,73 +1,30 @@
-# @new200013 — SPEED-X MAX v106.0 CI/CD WORKFLOW
-name: Build New200013 Speed-X MAX v106 APK
-
+name: Build Speed-X v106 MAX APK
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
-
-concurrency:
-  group: new200013-v106-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-
     steps:
-      - name: Checkout @new200013 Repository
-        uses: actions/checkout@v4
-
-      - name: Auto-Extract Latest ZIP if Uploaded Directly
+      - uses: actions/checkout@v4
+      - name: Extract uploaded ZIP
         run: |
-          mkdir -p extracted_repo
-          LATEST_ZIP=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
-          if [ -n "$LATEST_ZIP" ] && [ -f "$LATEST_ZIP" ]; then
-            echo "Extracting $LATEST_ZIP..."
-            unzip -o -q "$LATEST_ZIP" -d extracted_repo
-          fi
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Setup Gradle 8.11.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.11.1'
-
-      - name: Build Debug APK (API 36)
-        env:
-          GRADLE_OPTS: "-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+          Z=$(ls -t *.zip 2>/dev/null | head -n1 || true)
+          [ -n "$Z" ] && unzip -o -q "$Z"
+      - uses: actions/setup-java@v4
+        with: { java-version: '17', distribution: 'temurin' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Build APK
         run: |
-          SETTINGS_FILE=$(find . -maxdepth 4 -name "settings.gradle" | head -n 1)
-          if [ -z "$SETTINGS_FILE" ]; then
-            echo "ERROR: settings.gradle not found!"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "Building in: $PROJECT_DIR (@new200013)"
-          cd "$PROJECT_DIR"
-          gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
-
-      - name: Collect & Verify Built APK
-        run: |
+          D=$(find . -maxdepth 3 -name "settings.gradle" | head -n1 | xargs dirname)
+          cd "$D"
+          gradle assembleDebug --no-daemon
+      - run: |
           mkdir -p out_apk
-          APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
-          if [ -z "$APK_PATH" ]; then
-            echo "ERROR: APK not generated!"
-            exit 1
-          fi
-          cp "$APK_PATH" "out_apk/New200013-SpeedX-MAX-v106.apk"
-          ls -lh out_apk/
-
-      - name: Upload v106 MAX APK Artifact
-        uses: actions/upload-artifact@v4
+          cp $(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1) out_apk/SpeedX-v106.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: New200013-SpeedX-MAX-v106-APK
+          name: SpeedX-v106-APK
           path: out_apk/*.apk
-          compression-level: 0
-          retention-days: 30
