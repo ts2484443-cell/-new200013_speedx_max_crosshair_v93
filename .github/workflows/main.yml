@@ -1,4 +1,4 @@
-name: Build Speed-X v109 MAX APK
+name: Build Speed-X v110 MAX APK
 on:
   push:
     branches: [ main ]
@@ -25,8 +25,8 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out_apk
-          cp $(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1) out_apk/SpeedX-v109.apk
+          cp $(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1) out_apk/SpeedX-v110.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SpeedX-v109-APK
+          name: SpeedX-v110-APK
           path: out_apk/*.apk
