@@ -1,4 +1,4 @@
-name: Build Speed-X v121 NEXT-GEN APK
+name: Build Speed-X v121 AUTO-CLOSE FIX APK
 on:
   push:
     branches: [ main ]
@@ -30,9 +30,9 @@ jobs:
         run: |
           mkdir -p out_apk
           APK=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1)
-          cp "$APK" out_apk/SpeedX-v121-NEXT-GEN.apk
+          cp "$APK" out_apk/SpeedX-v121-AUTO-FIX.apk
           ls -lh out_apk/
       - uses: actions/upload-artifact@v4
         with:
-          name: SpeedX-v121-NEXT-GEN-APK
+          name: SpeedX-v121-AUTO-FIX-APK
           path: out_apk/*.apk
