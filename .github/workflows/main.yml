@@ -1,4 +1,4 @@
-name: Build Speed-X v120 MAX APK
+name: Build Speed-X v121 MAX APK
 on:
   push:
     branches: [ main ]
@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Clean old folders + extract latest ZIP
         run: |
-          rm -rf SpeedX-MAX-v104 SpeedX-MAX-v105 SpeedX-MAX-v106 SpeedX-MAX-v107 SpeedX-MAX-v108 SpeedX-MAX-v109 SpeedX-MAX-v110 SpeedX-MAX-v111 SpeedX-MAX-v112 SpeedX-MAX-v113 SpeedX-MAX-v114 SpeedX-MAX-v115 SpeedX-MAX-v116 SpeedX-MAX-v117 SpeedX-MAX-v118 SpeedX-MAX-v119
+          rm -rf SpeedX-MAX-v104 SpeedX-MAX-v105 SpeedX-MAX-v106 SpeedX-MAX-v107 SpeedX-MAX-v108 SpeedX-MAX-v109 SpeedX-MAX-v110 SpeedX-MAX-v111 SpeedX-MAX-v112 SpeedX-MAX-v113 SpeedX-MAX-v114 SpeedX-MAX-v115 SpeedX-MAX-v116 SpeedX-MAX-v117 SpeedX-MAX-v118 SpeedX-MAX-v119 SpeedX-MAX-v120
           Z=$(ls -t *.zip 2>/dev/null | head -n1 || true)
           if [ -n "$Z" ] && [ -f "$Z" ]; then unzip -o -q "$Z"; fi
       - uses: actions/setup-java@v4
@@ -27,9 +27,9 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out_apk
-          cp $(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1) out_apk/SpeedX-v120.apk
+          cp $(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1) out_apk/SpeedX-v121.apk
           ls -lh out_apk/
       - uses: actions/upload-artifact@v4
         with:
-          name: SpeedX-v120-APK
+          name: SpeedX-v121-APK
           path: out_apk/*.apk
