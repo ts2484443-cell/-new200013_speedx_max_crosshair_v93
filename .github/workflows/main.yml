@@ -1,4 +1,4 @@
-name: Build Speed-X v121 AUTO-CLOSE FIX APK
+name: Build Speed-X CatSmoker v122 APK
 on:
   push:
     branches: [ main ]
@@ -8,9 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Clean old folders + extract latest ZIP
+      - name: Extract latest ZIP
         run: |
-          rm -rf SpeedX-MAX-v104 SpeedX-MAX-v105 SpeedX-MAX-v106 SpeedX-MAX-v107 SpeedX-MAX-v108 SpeedX-MAX-v109 SpeedX-MAX-v110 SpeedX-MAX-v111 SpeedX-MAX-v112 SpeedX-MAX-v113 SpeedX-MAX-v114 SpeedX-MAX-v115 SpeedX-MAX-v116 SpeedX-MAX-v117 SpeedX-MAX-v118 SpeedX-MAX-v119 SpeedX-MAX-v120
           Z=$(ls -t *.zip 2>/dev/null | head -n1 || true)
           if [ -n "$Z" ] && [ -f "$Z" ]; then unzip -o -q "$Z"; fi
       - uses: actions/setup-java@v4
@@ -30,9 +29,9 @@ jobs:
         run: |
           mkdir -p out_apk
           APK=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1)
-          cp "$APK" out_apk/SpeedX-v121-AUTO-FIX.apk
+          cp "$APK" out_apk/CatSmoker-SpeedX-v122.apk
           ls -lh out_apk/
       - uses: actions/upload-artifact@v4
         with:
-          name: SpeedX-v121-AUTO-FIX-APK
+          name: CatSmoker-SpeedX-v122-APK
           path: out_apk/*.apk
