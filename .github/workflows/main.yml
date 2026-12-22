@@ -1,4 +1,4 @@
-name: Build CatSmoker Speed-X v123 MAX
+name: Build CatSmoker Speed-X v124 MAX
 on:
   push:
     branches: [ main ]
@@ -8,8 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract ZIP
+      - name: Extract latest ZIP
         run: |
+          rm -rf CatSmokerSpeedX-v123 CatSmokerSpeedX-v122 SpeedX-CatSmoker-v122
           Z=$(ls -t *.zip 2>/dev/null | head -n1 || true)
           if [ -n "$Z" ] && [ -f "$Z" ]; then unzip -o -q "$Z"; fi
       - uses: actions/setup-java@v4
@@ -25,12 +26,13 @@ jobs:
           cd "$D"
           echo "android.useAndroidX=true" >> gradle.properties
           gradle assembleDebug --no-daemon --stacktrace
-      - name: Upload APK
+      - name: Collect APK
         run: |
           mkdir -p out_apk
           APK=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n1)
-          cp "$APK" out_apk/CatSmoker-SpeedX-v123.apk
+          cp "$APK" out_apk/CatSmoker-SpeedX-v124.apk
+          ls -lh out_apk/
       - uses: actions/upload-artifact@v4
         with:
-          name: CatSmoker-SpeedX-v123-APK
+          name: CatSmoker-SpeedX-v124-APK
           path: out_apk/*.apk
